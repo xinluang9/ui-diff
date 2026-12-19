@@ -1,41 +1,24 @@
-# zcode-skills
+# ui-diff
 
-我个人的 ZCode 自定义 skills，跨电脑同步用。
+ZCode skill：把实现出来的页面和 UI 设计稿**逐项对比**，产出带优先级的差异清单并循环修复，直到视觉走查过关。
 
-## 包含的 skills
+解决的核心问题：AI 还原设计稿"总是有差异"——根因是跳步（不截图、不逐项核对就宣布完成），这个 skill 用强制流程根治：
 
-| Skill | 用途 |
-|---|---|
-| `bug-fix` | 快速定位 bug → 用户确认 → 再给修复方案（禁止乱改代码） |
-| `ui-diff` | 实现页面 vs UI 设计稿逐项对比，产出差异清单并循环修复 |
+1. 准备：设计稿图片 + 页面访问方式 + 设计稿宽度
+2. 同宽度**全页**截图（网页走浏览器自动化，小程序走微信开发者工具）
+3. 按清单逐层对比：布局 → 间距 → 字体 → 颜色 → 组件形态 → 文案，输出 P0/P1/P2 差异表
+4. 修复循环：修完必须重新截图复查，最多 3 轮，剩余差异如实交人工判断
 
-## 安装到新电脑
-
-前提：装好 [ZCode](https://zcode.ai)（或兼容 `.agents/skills` 约定的工具）和 git。
+## 安装（一条命令）
 
 ```bash
-git clone git@github.com:xinluang9/zcode-skills.git ~/zcode-skills
-mkdir -p ~/.agents/skills
-cp -R ~/zcode-skills/bug-fix ~/zcode-skills/ui-diff ~/.agents/skills/
+git clone https://github.com/xinluang9/ui-diff.git ~/.agents/skills/ui-diff
 ```
 
-用 HTTPS 克隆也可以：
+（SSH 方式：`git clone git@github.com:xinluang9/ui-diff.git ~/.agents/skills/ui-diff`）
 
-```bash
-git clone https://github.com/xinluang9/zcode-skills.git ~/zcode-skills
-```
+装完**新开对话**生效。验证：贴一张设计稿图，说"和我的页面对比一下还原度"，触发差异清单流程即成功。
 
-装完后**新开一个对话**才会生效（skill 是会话启动时发现的）。
+## 触发词
 
-验证：在 ZCode 里问一句"帮我看看这个报错"，如果触发了"定位 → 确认 → 修复"的流程，就说明 bug-fix 生效了。
-
-## 更新
-
-改 skill 后：
-
-```bash
-cp ~/.agents/skills/bug-fix/SKILL.md ~/zcode-skills/bug-fix/SKILL.md
-cd ~/zcode-skills && git add -A && git commit -m "update" && git push
-```
-
-其他电脑上 `git pull` 再复制一遍即可。
+还原度 / 和设计稿不一样 / 有差异 / 视觉走查 / 对照 UI 图改
